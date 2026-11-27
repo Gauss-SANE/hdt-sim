@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+results/host/
+data/bidmc/
+data/ascon_kat/

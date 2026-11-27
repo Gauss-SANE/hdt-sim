@@ -1,0 +1,185 @@
+nohup: ignoring input
+
+$ /home/gauss/hdt-sim/.venv/bin/python -m hdtsim.crypto_backend
+liboqs-python faulthandler is disabled
+liboqs available      : True
+liboqs version        : 0.16.0
+liboqs-python version : 0.16.0.2
+pyca PQ fallback      : True
+  profile LOW         OK   (liboqs)
+  profile BALANCED-A  OK   (liboqs, liboqs)
+  profile BALANCED-B  OK   (liboqs)
+  profile HIGH        OK   (liboqs, liboqs)
+  profile C0          OK   (pyca-ecdsa)
+  profile C1          OK   (liboqs, liboqs)
+  profile C2          OK   (liboqs, liboqs)
+  profile C3          OK   (liboqs, liboqs)
+  profile C4          OK   (liboqs)
+liboqs-python faulthandler is disabled
+
+$ /home/gauss/hdt-sim/.venv/bin/python -m pytest -q tests
+........................................................................ [ 98%]
+.                                                                        [100%]
+73 passed in 3.65s
+
+$ /home/gauss/hdt-sim/.venv/bin/python experiments/e1_primitives.py
+liboqs-python faulthandler is disabled
+E1 - gateway (host processor)
+  ECDH-P-256           keygen             71.6 us
+  ECDH-P-256           shared            172.9 us
+  ECDH-P-384           keygen            675.0 us
+  ECDH-P-384           shared           1360.1 us
+  ML-KEM-512           keygen             78.2 us
+  ML-KEM-512           encaps             90.7 us
+  ML-KEM-512           decaps            112.0 us
+  ML-KEM-768           keygen             62.9 us
+  ML-KEM-768           encaps             51.6 us
+  ML-KEM-768           decaps             67.1 us
+  ML-KEM-1024          keygen             58.2 us
+  ML-KEM-1024          encaps            163.6 us
+  ML-KEM-1024          decaps            199.0 us
+  ECDSA-P-256          keygen             87.1 us
+  ECDSA-P-256          sign               80.6 us
+  ECDSA-P-256          verify            124.7 us
+  ML-DSA-44            keygen             71.1 us
+  ML-DSA-44            sign              307.5 us
+  ML-DSA-44            verify            183.3 us
+  ML-DSA-65            keygen            326.3 us
+  ML-DSA-65            sign              673.0 us
+  ML-DSA-65            verify            278.1 us
+  SLH-DSA-SHAKE-128s   keygen         242006.0 us
+  SLH-DSA-SHAKE-128s   sign          2399794.3 us
+  SLH-DSA-SHAKE-128s   verify           2614.4 us
+  SLH-DSA-SHAKE-256s   keygen         293339.0 us
+  SLH-DSA-SHAKE-256s   sign          3642947.5 us
+  SLH-DSA-SHAKE-256s   verify           5455.9 us
+  Ascon-AEAD128        encrypt           444.5 us
+  Ascon-AEAD128        encrypt           682.8 us
+  Ascon-AEAD128        encrypt          1763.4 us
+  Ascon-AEAD128        encrypt          4513.6 us
+  AES-128-GCM          encrypt             4.7 us
+  AES-128-GCM          encrypt             4.7 us
+  AES-128-GCM          encrypt             4.5 us
+  AES-128-GCM          encrypt             4.8 us
+  AES-256-GCM          encrypt             4.2 us
+  AES-256-GCM          encrypt             4.1 us
+  AES-256-GCM          encrypt             4.1 us
+  AES-256-GCM          encrypt             4.4 us
+  KMAC256 (KDF)        kdf              5182.0 us
+  SHA3-256             hash               12.2 us
+  -> results/calibrated/e1_gateway.csv (42 rows)
+  -> results/calibrated/e1_sizes.csv (10 rows)
+E1 - sensor (Cortex-M4 calibration)
+  -> results/calibrated/e1_sensor.csv (22 rows)
+  -> results/calibrated/e1_level1.csv (1071 rows)
+
+$ /home/gauss/hdt-sim/.venv/bin/python experiments/e2_e3_protocol.py
+liboqs-python faulthandler is disabled
+E2 C0: 30 runs
+E2 C1: 30 runs
+E2 C2: 30 runs
+E2 C3: 30 runs
+E2 C4: 30 runs
+E2 LOW: 30 runs
+E2 HIGH: 30 runs
+  -> results/calibrated/e2_runs.csv (210 rows)
+  -> results/calibrated/e2_summary.csv (7 rows)
+  -> results/calibrated/e3_variants.csv (3 rows)
+  -> results/calibrated/e2_handshake_bytes.png
+  -> results/calibrated/e2_handshake_sensor_ms.png
+  -> results/calibrated/e2_handshake_total_ms.png
+  -> results/calibrated/e3_handshake_energy_mj.png
+
+$ /home/gauss/hdt-sim/.venv/bin/python experiments/e4_e7_system.py
+liboqs-python faulthandler is disabled
+E4/E5 RPM C0: 30 runs
+E4/E5 RPM C1: 30 runs
+E4/E5 RPM C2: 30 runs
+E4/E5 RPM C3: 30 runs
+E4/E5 RPM C4: 30 runs
+E4/E5 RPM LOW: 30 runs
+E4/E5 RPM HIGH: 30 runs
+E6 hospital C0: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital C0: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital C0: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital C0: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital C0: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital C0: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital C0: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital C0: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital C0: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital C0: 200 devices, 1 event / 60 s, 30 runs
+E6 hospital C1: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital C1: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital C1: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital C1: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital C1: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital C1: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital C1: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital C1: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital C1: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital C1: 200 devices, 1 event / 60 s, 30 runs
+E6 hospital C2: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital C2: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital C2: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital C2: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital C2: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital C2: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital C2: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital C2: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital C2: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital C2: 200 devices, 1 event / 60 s, 30 runs
+E6 hospital C3: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital C3: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital C3: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital C3: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital C3: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital C3: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital C3: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital C3: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital C3: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital C3: 200 devices, 1 event / 60 s, 30 runs
+E6 hospital C4: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital C4: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital C4: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital C4: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital C4: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital C4: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital C4: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital C4: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital C4: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital C4: 200 devices, 1 event / 60 s, 30 runs
+E6 hospital LOW: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital LOW: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital LOW: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital LOW: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital LOW: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital LOW: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital LOW: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital LOW: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital LOW: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital LOW: 200 devices, 1 event / 60 s, 30 runs
+E6 hospital HIGH: 10 devices, 1 event / 10 s, 30 runs
+E6 hospital HIGH: 10 devices, 1 event / 60 s, 30 runs
+E6 hospital HIGH: 25 devices, 1 event / 10 s, 30 runs
+E6 hospital HIGH: 25 devices, 1 event / 60 s, 30 runs
+E6 hospital HIGH: 50 devices, 1 event / 10 s, 30 runs
+E6 hospital HIGH: 50 devices, 1 event / 60 s, 30 runs
+E6 hospital HIGH: 100 devices, 1 event / 10 s, 30 runs
+E6 hospital HIGH: 100 devices, 1 event / 60 s, 30 runs
+E6 hospital HIGH: 200 devices, 1 event / 10 s, 30 runs
+E6 hospital HIGH: 200 devices, 1 event / 60 s, 30 runs
+  -> results/calibrated/e4_e5_rpm_runs.csv (210 rows)
+  -> results/calibrated/e4_e5_rpm_summary.csv (7 rows)
+  -> results/calibrated/e6_hospital_runs.csv (2100 rows)
+  -> results/calibrated/e6_hospital_summary.csv (70 rows)
+  -> results/calibrated/e7_summary.csv (7 rows)
+  -> results/calibrated/e4_alarm_latency_p95.png
+  -> results/calibrated/e5_bytes_per_day.png
+  -> results/calibrated/e5_energy_per_day.png
+  -> results/calibrated/e6_handshake_p95_iv10.png
+  -> results/calibrated/e6_gateway_cpu_iv10.png
+  -> results/calibrated/e6_handshake_p95_iv60.png
+  -> results/calibrated/e6_gateway_cpu_iv60.png
+
+Done. Results in results/calibrated/

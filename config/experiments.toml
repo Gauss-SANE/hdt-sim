@@ -1,0 +1,54 @@
+# =====================================================================
+# Parameters of all experiments (Chapter 6). Every result can be
+# reproduced from this file and the random seed.
+# =====================================================================
+seed = 2026
+
+# configurations compared (Table "Compared configurations")
+configs = ["C0", "C1", "C2", "C3", "C4"]
+extra_profiles = ["LOW", "HIGH"]
+
+[e1]
+iterations = 1000
+warmup = 100
+
+[e2]
+runs = 30
+
+# network profiles (Table "Network profiles")
+[links.ble]
+rate_bps = 250_000
+delay_s = 0.015
+jitter_s = 0.005
+loss = 0.01
+mtu = 244
+header_bytes = 10          # link-layer + L2CAP + ATT headers per packet
+
+[links.wifi]
+rate_bps = 20_000_000
+delay_s = 0.010
+jitter_s = 0.002
+loss = 0.001
+mtu = 1460
+header_bytes = 40          # TCP/IP headers per packet
+tls_record_overhead = 22   # TLS 1.3 record header + AEAD tag
+
+[rpm]                      # remote patient monitoring
+duration_s = 3600
+spo2_alarm_threshold = 90
+# BIDMC records replayed in this order (8 min each). Only 22, 32 and 49
+# contain SpO2 < 90 %: they are interleaved with normal records so that the
+# one-hour scenario contains real desaturations (alarms) and normal periods.
+bidmc_patients = [1, 2, 22, 3, 32, 4, 5, 49]
+ecg_rate_hz = 125
+ecg_bytes_per_sample = 2
+temperature_period_s = 60
+key_full_rerun_s = 86400   # T_full of P4
+ratchet_every = 65536      # N_rk of P4
+
+[hospital]                 # smart hospital management
+devices = [10, 25, 50, 100, 200]
+mean_event_interval_s = [10, 60]
+join_window_s = 60         # all devices start their handshake within this window
+duration_s = 600
+event_bytes = 32

@@ -1,0 +1,39 @@
+# =====================================================================
+# Cortex-M4 calibration of the sensor (Level 1, Chapter 6)
+#
+# For every operation run by the SENSOR, give the number of clock cycles
+# measured on a real Cortex-M4 (STM32F407), and its source.
+#   * ML-KEM, ML-DSA, SLH-DSA : pqm4, file benchmarks.md of the repository
+#     (https://github.com/mupq/pqm4), implementation "m4fspeed"/"m4f".
+#   * ECDH P-256 / P-384      : the paper or library you use (e.g. a
+#     benchmark of micro-ecc or of a constant-time P-256 library on M4).
+#   * Ascon-AEAD128           : benchmarks of the ascon-c "armv7m" implementation.
+#   * kdf, hash               : KMAC256 / SHA3-256 on short inputs; can be
+#     estimated from the cost of one Keccak-f[1600] permutation in pqm4.
+#
+# Leave cycles = 0 for a value you do not have yet: the experiments then
+# stop with an explicit message, so that no result is ever produced with
+# an invented number.
+# =====================================================================
+
+[sensor]
+frequency_hz = 168_000_000      # target of Table "Performance targets"
+
+[cycles]
+"ecdh_keygen:P-256" = { cycles = 327000, source = "[P256] Emill/P256-Cortex-M4, nRF52840 Cortex-M4F, keygen" }
+"ecdh_shared:P-256" = { cycles = 906000, source = "[P256] Emill/P256-Cortex-M4, nRF52840 Cortex-M4F, shared secret" }
+"ecdh_keygen:P-384" = { cycles = 699288, source = "ESTIMATE: [P256] keygen x P-384/P-256 ratio 2.139 of [ORYX] STM32G484" }
+"ecdh_shared:P-384" = { cycles = 1942845, source = "ESTIMATE: [P256] shared x P-384/P-256 ratio 2.144 of [ORYX] STM32G484" }
+"kem_encaps:ML-KEM-512" = { cycles = 390881, source = "pqm4 benchmarks.md: ml-kem-512 m4fspeed encapsulation (AVG)" }
+"kem_encaps:ML-KEM-768" = { cycles = 658754, source = "pqm4 benchmarks.md: ml-kem-768 m4fspeed encapsulation (AVG)" }
+"sig_verify:ML-DSA-44" = { cycles = 1421623, source = "pqm4 benchmarks.md: ml-dsa-44 m4f verify (AVG)" }
+"sig_verify:ML-DSA-65" = { cycles = 2415944, source = "pqm4 benchmarks.md: ml-dsa-65 m4f verify (AVG)" }
+"sig_verify:ECDSA-P-256" = { cycles = 976000, source = "[P256] Emill/P256-Cortex-M4, nRF52840 Cortex-M4F, verify" }
+"kdf" = { cycles = 46996, source = "ESTIMATE: KMAC256 = 4 x Keccak-p[1600,24] (11 749, [KEC] XKCP STM32F407)" }
+"hash" = { per_call = 11749, per_byte = 86.4, source = "ESTIMATE: SHA3-256 = (1 + n/136) x Keccak-p[1600,24] (11 749, [KEC] XKCP STM32F407)" }
+"mac" = { cycles = 7476, source = "ESTIMATE: Ascon tag, 48 rounds x 155.7 cycles/round from [ORYX] STM32G484" }
+
+# Data protection (P3): cycles = per_call + per_byte * payload_length
+[aead]
+"Ascon-AEAD128" = { per_call = 6230, per_byte = 77.9, source = "[ORYX] CycloneCRYPTO 2.5.0 STM32G484 170 MHz 2.183 MB/s; per_call ESTIMATE 40 rounds" }
+"AES-128-GCM" = { per_call = 12691, per_byte = 264.4, source = "[ORYX] CycloneCRYPTO 2.5.0 STM32G484 170 MHz 0.643 MB/s; per_call ESTIMATE 3 blocks" }

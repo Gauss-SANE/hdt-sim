@@ -1,0 +1,15 @@
+# =====================================================================
+# Energy model of the sensor (Chapter 6):
+#   E_cpu   = cycles / f * V * I_run
+#   E_radio = bytes_tx * e_tx + bytes_rx * e_rx   (on-air bytes)
+#   e = V * I * 8 / R_phy                          (J per byte)
+# =====================================================================
+[mcu]
+voltage_v  = 3.3        # typical VDD of the STM32F407 datasheet
+i_run_a    = 0.0398     # 39.8 mA typ., 168 MHz, code from Flash, ART on, all peripherals disabled
+source     = "STMicroelectronics STM32F405/407 datasheet DS8626, Table 'Typical and maximum current consumption in Run mode, code with data processing running from Flash memory (ART accelerator enabled) or RAM', fHCLK = 168 MHz, all peripherals disabled, typ."
+
+[radio]
+e_tx_j_per_byte = 1.704e-7   # 3.0 V x 7.1 mA x 8 / 1 Mbit/s
+e_rx_j_per_byte = 1.560e-7   # 3.0 V x 6.5 mA x 8 / 1 Mbit/s
+source          = "Nordic nRF52832 Product Specification, Electrical specification 'Current consumption: Radio': IRADIO_TX0 = 7.1 mA (0 dBm TX @ 1 Mb/s BLE, HFXO), IRADIO_RX0 = 6.5 mA (RX @ 1 Mb/s BLE, HFXO), V = 3.0 V, R_phy = 1 Mbit/s"

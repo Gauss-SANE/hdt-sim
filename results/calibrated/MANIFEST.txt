@@ -1,0 +1,59 @@
+
+=== E1  2026-11-27T11:50:16
+python 3.12.3 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+liboqs available      : True
+liboqs version        : 0.16.0
+liboqs-python version : 0.16.0.2
+pyca PQ fallback      : True
+  profile LOW         OK   (liboqs)
+  profile BALANCED-A  OK   (liboqs, liboqs)
+  profile BALANCED-B  OK   (liboqs)
+  profile HIGH        OK   (liboqs, liboqs)
+  profile C0          OK   (pyca-ecdsa)
+  profile C1          OK   (liboqs, liboqs)
+  profile C2          OK   (liboqs, liboqs)
+  profile C3          OK   (liboqs, liboqs)
+  profile C4          OK   (liboqs)
+iterations = 1000
+warmup = 100
+
+=== E2/E3  2026-11-27T11:50:51
+python 3.12.3 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+liboqs available      : True
+liboqs version        : 0.16.0
+liboqs-python version : 0.16.0.2
+pyca PQ fallback      : True
+  profile LOW         OK   (liboqs)
+  profile BALANCED-A  OK   (liboqs, liboqs)
+  profile BALANCED-B  OK   (liboqs)
+  profile HIGH        OK   (liboqs, liboqs)
+  profile C0          OK   (pyca-ecdsa)
+  profile C1          OK   (liboqs, liboqs)
+  profile C2          OK   (liboqs, liboqs)
+  profile C3          OK   (liboqs, liboqs)
+  profile C4          OK   (liboqs)
+runs = 30
+profiles = ['C0', 'C1', 'C2', 'C3', 'C4', 'LOW', 'HIGH']
+payload = 64
+
+=== E4-E7  2026-11-27T14:12:53
+python 3.12.3 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+liboqs available      : True
+liboqs version        : 0.16.0
+liboqs-python version : 0.16.0.2
+pyca PQ fallback      : True
+  profile LOW         OK   (liboqs)
+  profile BALANCED-A  OK   (liboqs, liboqs)
+  profile BALANCED-B  OK   (liboqs)
+  profile HIGH        OK   (liboqs, liboqs)
+  profile C0          OK   (pyca-ecdsa)
+  profile C1          OK   (liboqs, liboqs)
+  profile C2          OK   (liboqs, liboqs)
+  profile C3          OK   (liboqs, liboqs)
+  profile C4          OK   (liboqs)
+runs = 30
+profiles = ['C0', 'C1', 'C2', 'C3', 'C4', 'LOW', 'HIGH']
+devices = [10, 25, 50, 100, 200]
+intervals = [10, 60]
+rpm = {'duration_s': 3600, 'spo2_alarm_threshold': 90, 'bidmc_patients': [1, 2, 22, 3, 32, 4, 5, 49], 'ecg_rate_hz': 125, 'ecg_bytes_per_sample': 2, 'temperature_period_s': 60, 'key_full_rerun_s': 86400, 'ratchet_every': 65536}
+hospital = {'devices': [10, 25, 50, 100, 200], 'mean_event_interval_s': [10, 60], 'join_window_s': 60, 'duration_s': 600, 'event_bytes': 32}

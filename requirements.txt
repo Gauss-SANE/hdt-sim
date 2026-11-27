@@ -1,0 +1,8 @@
+# Python >= 3.11 (tomllib). Tested with Python 3.13.
+cryptography>=50        # ECDH/ECDSA, AES-GCM, ML-KEM-768/1024 and ML-DSA fallback
+liboqs-python           # ML-KEM-512 and SLH-DSA (REQUIRED, see README section 2):
+                        # its version must match the installed liboqs
+matplotlib>=3.8         # figures
+pytest>=8               # tests
+# optional: reference implementation of Ascon, cross-checked by the tests
+# ascon
